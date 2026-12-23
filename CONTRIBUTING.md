@@ -1,0 +1,10 @@
+# Contributing
+
+Thanks for contributing. Keep pull requests focused on one change at a time.
+
+## Guidelines
+
+1. **Small PRs:** Explain what changed and why. Link the related Issue with `Closes #N` when applicable.
+2. **Pass checks:** Run the repository's tests and linters locally and wait for GitHub Actions CI to pass on your PR.
+3. **Privacy first:** Do not commit personal paths, real emails, private data, captures, or secret tokens.
+4. **Stay compatible:** Follow any OS or runtime rules listed in the repository's `README.md` or local `CONTRIBUTING.md`.
