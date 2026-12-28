@@ -1,7 +1,7 @@
 Closes #
 
-- What changed (1-2 short bullets)
-- Test result (e.g., `pytest`, PS 5.1 AST, CI green)
+- **What & why:** 1-2 short bullets on what changed and the reasoning
+- **Verification:** exact test count, checks, or before/after benchmark (e.g., `pytest 103/103`, CI green)
 
 ## Checklist
 - [ ] Local tests/checks pass
