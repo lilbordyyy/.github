@@ -1,19 +1,18 @@
 ---
 name: Bug report
 about: Report something broken or unexpected
+title: "Fix: "
 labels: bug
 ---
 
-## What happened
-Describe the bug clearly.
+**Problem:** Describe the bug in 1-2 sentences.
+**Goal:** Expected behavior.
+**Done when:** Fix verified with a test or repro check.
 
 ## Steps to reproduce
 1. ...
 2. ...
 
-## Environment
-- OS:
-- Version / Release tag:
-
-## Error output
-Paste any log or error here (remove personal paths or private data first).
+## Environment & error output
+- OS / Version:
+- Error log (remove personal paths or private data first):

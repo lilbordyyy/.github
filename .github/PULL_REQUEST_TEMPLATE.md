@@ -1,7 +1,7 @@
-## Summary
-Briefly describe what this PR changes and why.
-
 Closes #
+
+- What changed (1-2 short bullets)
+- Test result (e.g., `pytest`, PS 5.1 AST, CI green)
 
 ## Checklist
 - [ ] Local tests/checks pass
