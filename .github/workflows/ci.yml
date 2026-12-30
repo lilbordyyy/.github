@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate org health files and YAML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          required = [
+              Path("README.md"),
+              Path("CONTRIBUTING.md"),
+              Path("SECURITY.md"),
+              Path("LICENSE"),
+              Path(".github/CODEOWNERS"),
+              Path(".github/FUNDING.yml"),
+              Path(".github/PULL_REQUEST_TEMPLATE.md"),
+          ]
+          issue_templates = sorted(Path(".github/ISSUE_TEMPLATE").glob("*.md"))
+          assert issue_templates, "No issue templates found in .github/ISSUE_TEMPLATE/"
+          for path in required + issue_templates:
+              assert path.exists(), f"Missing required file: {path}"
+              text = path.read_text(encoding="utf-8")
+              assert text.strip(), f"Required file is empty: {path}"
+          print(f"OK: {len(required) + len(issue_templates)} health/template file(s) validated.")
+          PY
+          ruby -ryaml -e "files = ['.github/FUNDING.yml'] + Dir.glob('.github/workflows/*.yml'); files.each { |f| YAML.load_file(f) }; puts \"OK: #{files.size} YAML file(s) parsed.\""
