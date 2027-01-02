@@ -4,8 +4,6 @@ Default community health files (`CONTRIBUTING.md`, `SECURITY.md`, Issue template
 
 Repositories with custom requirements keep their own local overrides.
 
-Built and tested with help from Google Antigravity.
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
